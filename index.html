@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Hole</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/stylesheet.css">
+
+</head>
+<body>
+
+  <!-- the dark room around the computer -->
+  <div id="room">
+    <div id="computer">
+
+      <div id="monitor">
+        <!-- data-state, data-level and data-meltdown get changed by script.js -->
+        <div id="screen" data-state="off" data-level="0" data-meltdown="">
+
+          <!-- STATE 1: computer is off -->
+          <div class="scene" id="scene-off">
+            <p>click the computer<br>to turn it on<span class="cursor">_</span></p>
+          </div>
+
+          <!-- STATE 2: booting up -->
+          <div class="scene" id="scene-boot">
+            <div id="boot-text"></div>
+            <div id="boot-bar"><div id="boot-fill"></div></div>
+          </div>
+
+          <!-- STATES 3, 4, 5: desktop / browsing / chaos-->
+          <div class="scene" id="scene-desktop">
+
+            <div id="topbar">
+              <span id="path">\ RABBIT HOLE HOME</span>
+              <span class="box" id="stability">SYS: OK</span>
+              <span class="box" id="wincount">WIN: 0</span>
+              <span class="box" id="clock">1999.11.05 9:00P</span>
+            </div>
+
+            <!-- fake menu bar (every button leads to a false/joke pop up -->
+            <div id="menubar">
+              <button class="menu-item" data-msg="FILE > NEW > MORE TABS">FILE</button>
+              <button class="menu-item" data-msg="EDIT: YOU CANNOT UNDO THIS">EDIT</button>
+              <button class="menu-item" data-msg="VIEW: THE ENTIRE INTERNET">VIEW</button>
+              <button class="menu-item" data-msg="FAVOURITES: EVERYTHING">FAVOURITES</button>
+              <button class="menu-item" data-msg="HELP IS NOT COMING">HELP?</button>
+              <span id="dialup">dial-up: 56k</span>
+            </div>
+
+            <!-- the one search bar -->
+            <form id="search-form">
+              <button type="button" class="nav-btn" data-msg="THE BACK BUTTON IS BROKEN. KEEP GOING."></button>
+              <button type="button" class="nav-btn" data-msg="THERE IS NO FORWARD. ONLY DEEPER."></button>
+              <button type="button" class="nav-btn" data-msg="REFRESHING WONT SAVE YOU">R</button>
+              <label for="search-input">Address</label>
+              <input id="search-input" type="text" placeholder="type anything..." autocomplete="off">
+              <button type="submit">Go!</button>
+              <button type="button" id="random-btn">?</button>
+            </form>
+
+            <div id="ticker"><span>*** KEEP CLICKING *** THERE IS ALWAYS ONE MORE LINK *** YOU CAME HERE FOR ONE THING *** WHAT WAS IT *** LOOKS LIKE MY LAMB GOT LOST***</span></div>
+
+            <div id="main">
+              <div id="history">
+                <h3>HISTORY.DAT</h3>
+                <p id="history-title">places i've been...</p>
+                <ul id="history-list"></ul>
+              </div>
+              <div id="desk">
+                <div id="desk-bg"></div>
+                <!-- shows only when the desk is empty-->
+                <div id="welcome">
+                  <p class="tag">* YOU ARE ONLINE *</p>
+                  <h1><span class="y">just one</span><br><span class="c">more tab...</span></h1>
+                  <p>you came here to look up one thing.<br>that was, like, 40 minutes ago.</p>
+                  <p class="small">type anything in the address bar and hit Go!<span class="cursor">_</span></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- status bar at the bottom -->
+            <div id="bottombar">
+              <span id="status">FRESH START. SAME INTERNET.</span>
+              <button id="mute-btn">SND: ON</button>
+              <button id="escape-btn">ESCAPE</button>
+            </div>
+
+            <!-- canvas for the pixel glitch blocks, sits on top of everything -->
+            <canvas id="glitch"></canvas>
+          </div>
+
+          <!-- STATE 6: crash screen -->
+          <div class="scene" id="scene-crash">
+            <h2>FATAL CURIOSITY ERROR</h2>
+            <p>you started by searching for: <b id="crash-first"></b></p>
+            <p>you read <b id="crash-count"></b> pages on the way.</p>
+            <p>what killed the computer: <b id="crash-cause"></b></p>
+            <p id="crash-path"></p>
+            <p>congrats, you opened all those tabs and learned absolutely nothing. impressive.</p>
+            <button id="restart-btn">RESTART</button>
+          </div>
+
+          <!--MELTDOWN overlay (only shows while data-meltdown is "hack")-->
+          <div id="hack">
+            <h1>YOU'VE BEEN HACKED</h1>
+            <pre id="hack-log"></pre>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- the bottom part of the computer (disappears when it turns on) -->
+      <div id="base">
+        <div id="floppy"></div>
+        <button id="power" aria-label="power"></button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
